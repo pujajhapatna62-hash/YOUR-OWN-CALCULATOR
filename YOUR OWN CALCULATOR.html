@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #121826;
+      color: #ffffff;
+    }
+
+    /* Welcome Pop-Up Overlay */
+    #welcome-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .welcome-box {
+      background: #1e293b;
+      padding: 32px 28px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 340px;
+      width: 90%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .welcome-box h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+    }
+
+    .welcome-box p {
+      margin: 0 0 24px;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    #start-btn {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #start-btn:hover {
+      background: #2563eb;
+    }
+
+    /* Calculator Card */
+    .calculator {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 18px;
+      width: 320px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      display: none; /* Hidden until "Let's Start" is clicked */
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 28px;
+      text-align: right;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button.calc-btn {
+      height: 52px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #334155;
+      color: #ffffff;
+    }
+
+    button.calc-btn:hover {
+      background: #475569;
+    }
+
+    button.op {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: bold;
+    }
+
+    button.op:hover {
+      background: #d97706;
+    }
+
+    button.clear {
+      background: #ef4444;
+      font-weight: bold;
+    }
+
+    button.clear:hover {
+      background: #dc2626;
+    }
+
+    button.equal {
+      background: #10b981;
+      color: #0f172a;
+      font-weight: bold;
+      grid-column: span 2;
+    }
+
+    button.equal:hover {
+      background: #059669;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Welcome Pop-Up -->
+  <div id="welcome-modal">
+    <div class="welcome-box">
+      <h1>Welcome</h1>
+      <p>Ready to do addition, subtraction, multiplication, and division?</p>
+      <button id="start-btn" type="button">Let's Start</button>
+    </div>
+  </div>
+
+  <!-- 2. Calculator Interface -->
+  <main class="calculator" id="calculator">
+    <input type="text" id="display" value="0" readonly />
+
+    <div class="buttons">
+      <button class="calc-btn clear" type="button" onclick="clearDisplay()">C</button>
+      <button class="calc-btn op" type="button" onclick="appendValue('/')">/</button>
+      <button class="calc-btn op" type="button" onclick="appendValue('')"></button>
+      <button class="calc-btn op" type="button" onclick="appendValue('-')">-</button>
+
+      <button class="calc-btn" type="button" onclick="appendValue('7')">7</button>
+      <button class="calc-btn" type="button" onclick="appendValue('8')">8</button>
+      <button class="calc-btn" type="button" onclick="appendValue('9')">9</button>
+      <button class="calc-btn op" type="button" onclick="appendValue('+')">+</button>
+
+      <button class="calc-btn" type="button" onclick="appendValue('4')">4</button>
+      <button class="calc-btn" type="button" onclick="appendValue('5')">5</button>
+      <button class="calc-btn" type="button" onclick="appendValue('6')">6</button>
+      <button class="calc-btn" type="button" onclick="appendValue('.')">.</button>
+
+      <button class="calc-btn" type="button" onclick="appendValue('1')">1</button>
+      <button class="calc-btn" type="button" onclick="appendValue('2')">2</button>
+      <button class="calc-btn" type="button" onclick="appendValue('3')">3</button>
+      <button class="calc-btn" type="button" onclick="appendValue('0')">0</button>
+
+      <button class="calc-btn equal" type="button" onclick="calculateResult()" style="grid-column: span 4;">=</button>
+    </div>
+  </main>
+
+  <script>
+    const welcomeModal = document.getElementById("welcome-modal");
+    const startBtn = document.getElementById("start-btn");
+    const calculator = document.getElementById("calculator");
+    const display = document.getElementById("display");
+
+    // Hide welcome pop-up and show calculator when "Let's Start" is clicked
+    startBtn.addEventListener("click", function () {
+      welcomeModal.style.display = "none";
+      calculator.style.display = "block";
+    });
+
+    function appendValue(val) {
+      if (display.value === "0" && val !== ".") {
+        display.value = val;
+      } else {
+        display.value += val;
+      }
+    }
+
+    function clearDisplay() {
+      display.value = "0";
+    }
+
+    function calculateResult() {
+      try {
+        // Replace display symbols if needed, then evaluate basic math
+        const expression = display.value;
+        const result = Function('"use strict"; return (' + expression + ')')();
+        if (!Number.isFinite(result)) {
+          display.value = "Error";
+        } else {
+          display.value = String(result);
+        }
+      } catch (err) {
+        display.value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
